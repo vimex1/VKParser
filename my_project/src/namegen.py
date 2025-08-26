@@ -2,7 +2,7 @@ import itertools
 import string
 
 
-def имя_генератор(max_length):
+def name_generator(max_length):
     en_letters = string.ascii_letters
     ru_letters = 'абвгдезийклмнопрстуфхцчшщъыьюяАБВГДЕЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЮЯ'  # Русские буквы
 
@@ -15,6 +15,6 @@ def имя_генератор(max_length):
 
 
 # Пример использования генератора
-max_length = 1  # Установите нужную максимальную длину имени
-for имя in имя_генератор(max_length):
-    print(имя)
+max_length = 2  # Установите нужную максимальную длину имени
+for name in name_generator(max_length):
+    print(name, end=' ')

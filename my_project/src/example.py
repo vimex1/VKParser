@@ -1,6 +1,7 @@
 import os
 import json
-import requests
+#import requests
+import httpx
 import pandas as pd
 
 
@@ -44,7 +45,7 @@ class VKStatistics:
 
 # Пример использования класса
 if __name__ == "__main__":
-    TOKEN_USER = "ваш_токен"
+    TOKEN_USER = "vk1.a.GVRakqC7sP1qtP_rnnPhKuKFXjVqNiwtQAlwzO2soyx8RdZe6pvUMfCeVSKg8lIsTCxuTcnjm5zUd9PxEC8qSYRMj7RTpiFbIN32zESeLn4bAUPIrr_yzV3W6sKhqVlQ6NSQXjKeNLjpUE7afRo8OiEco0QGXKdO3t-F0qIWSvb2GNtawJTpP0H6Qna8VmkW1yklI6emeH23wCexDJJ0_Q"
     VERSION = "5.199"
     DOMAIN = "nrmusicru"
 

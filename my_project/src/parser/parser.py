@@ -3,10 +3,14 @@ import csv
 import time
 from tqdm import tqdm
 
-
-token = "vk1.a.Gvfmr9v90WrZdE9hL5roJdK8yO_CYAgVsq4ntgRN2HCt-ITYhbpAh2btnA9AaLHyQ9vpJ06uGV1mTz7D22LrWmIllE3rwauOfcfoWyAPkCUMfBuimfzD_revK5HqqZ1ivZaU3bAEKw-Yqqoz0kybhnTzt2JtuJhpHJ5WSxYfuVRfPAWFobIXRhWuv_5RMkqf86P9LcDwMunRmQplpN8AgQ"
 # Токен доступа (замени на свой)
-group_id = "donstu"  # ID группы (Можно просто название в ссылке)
+token = "vk1.a.tcvJzAtS0OlQaosTsZkp-FWbHX6hGsJROmsCLwSx4XMSepkVrGT4_Pbyyou-hgHJBrVqtVaNB0gxe2dfgct2o8Z8AcS28G90GNSDbvMBNtYFR-llSGyIq5qeLOCqbZeswGrsGhGFlhvVSbPrrhmVn-BX1T-1BsZVfMLHO5SCY2ZzZcvvI6mIxi-eW6lSP1gXcRvrOX_391tjDLpW6iAcbw"
+# ID группы (Можно просто название в ссылке)
+group_id = [#"vk", "mudakoff", "toporcc", "ogbuda", "etorostovnadonu"]
+            "morgenshtern"] #"ovsyanochan", "vk365", "dayvinchik", "kino_kaif", "ifun"]
+            #"fuck_humor", "borsch", "ilikes", "vkmusic", "iwantyou",
+            #"nrmusicru", "men", "public107497838", "exclusive_muzic", "smeyaka"]
+
 
 vk_session = vk_api.VkApi(token=token)
 vk = vk_session.get_api()
@@ -51,16 +55,19 @@ def filter_by_age(members, min_age=14, max_age=22):
     return filtered_members
 
 
-def save_to_csv(profile_links):
-    with open("vk_members_" + group_id + ".csv", "w", newline="") as file:
+def save_to_csv(profile_links, filename):
+    with open(filename, 'w', newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Profile Link"])
         for link in profile_links:
             writer.writerow([link])
 
+for id in group_id:
+    print(f"Начат парсинг сообщества {id}")
+    file_name = "vk_members_" + id + ".csv"
 
-members = get_group_members(group_id)
-filtered_members = filter_by_age(members)
-save_to_csv(filtered_members)
+    members = get_group_members(id)
+    filtered_members = filter_by_age(members)
+    save_to_csv(filtered_members, file_name)
 
-print(f"Собрано {len(filtered_members)} профилей в возрастном диапазоне 14-22.")
+    print(f"Собрано {len(filtered_members)} профилей в возрастном диапазоне 14-22.\n")
